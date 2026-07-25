@@ -32,11 +32,11 @@ Questo repository implementa un'architettura multi-agente gerarchica progettata 
 
 ```text
 ├── data/                       # Dataset intermedi e Master Dataset (.csv / .json)
-├── thesis_plots/               # Grafici analitici ad alta risoluzione per la tesi[cite: 5]
-├── 00_data_ingestion.py        # Ingestione HumanEval e generazione codice[cite: 1]
-├── 01_blind_judgement.py       # Valutazione Round 0 e calcolo delta[cite: 2]
-├── 02_jury_debate.py           # Dibattito multi-round e convergenza[cite: 3]
-├── 03_code_auditor.py          # Arbitrato finale per i task in stallo[cite: 4]
-├── oracle.py                   # Oracolo di esecuzione sicura e test[cite: 7]
-├── generate_dataset.py         # Costruzione del dataset master di tesi[cite: 6]
-└── generate_charts.py          # Generazione grafici statistici accademici[cite: 5]
+├── thesis_plots/               # Grafici analitici ad alta risoluzione per la tesi
+├── 00_data_ingestion.py        # Ingestione HumanEval e generazione codice
+├── 01_blind_judgement.py       # Valutazione Round 0 e calcolo delta
+├── 02_jury_debate.py           # Dibattito multi-round e convergenza
+├── 03_code_auditor.py          # Arbitrato finale per i task in stallo
+├── oracle.py                   # Oracolo di esecuzione sicura e test
+├── generate_dataset.py         # Costruzione del dataset master di tesi
+└── generate_charts.py          # Generazione grafici statistici accademici

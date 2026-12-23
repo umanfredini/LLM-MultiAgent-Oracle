@@ -32,3 +32,11 @@ Thumbs.db
 # DATASET E FILE JSON LOCALI
 # ==========================================
 data/*.json
+# Local envs, caches, and temp files
+.venv*
+__pycache__/
+*.pyc
+hf_cache/
+conda_env/
+tmp/
+runs/smoke/

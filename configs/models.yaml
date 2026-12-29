@@ -1,0 +1,106 @@
+generator_family: "microsoft"
+
+models:
+  judge_ministral:
+    model_name: "mistralai/Ministral-3-8B-Reasoning-2512"
+    family: "mistral"
+    role: "judge"
+    size_bucket: "8B"
+    base_url: "http://localhost:8000/v1"
+    api_key_env: "VLLM_API_KEY"
+    system_prompt_file: "prompts/system_triggers/ministral_system_prompt.txt"
+    enable_thinking: false
+    thinking_delimiters: ["[THINK]", "[/THINK]"]
+    temperature: 0.6
+    top_p: 0.95
+    max_tokens: 4096
+    seed: 33
+    max_retries: 2
+    use_json_mode: true
+    allow_json_fallback: true
+    timeout_s: 180.0
+    max_concurrency: 8
+    vllm_profile:
+      max_model_len: 16384
+      kv_cache_dtype: "auto"
+      gpu_memory_utilization: 0.90
+      quantization: null
+      tensor_parallel_size: 1
+
+  judge_nemotron:
+    model_name: "nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+    family: "nvidia_llama"
+    role: "judge"
+    size_bucket: "8B"
+    base_url: "http://localhost:8000/v1"
+    api_key_env: "VLLM_API_KEY"
+    system_prompt_text: "detailed thinking on"
+    enable_thinking: false
+    thinking_delimiters: ["<think>", "</think>"]
+    temperature: 0.6
+    top_p: 0.95
+    max_tokens: 4096
+    seed: 33
+    max_retries: 2
+    use_json_mode: true
+    allow_json_fallback: true
+    timeout_s: 180.0
+    max_concurrency: 8
+    vllm_profile:
+      max_model_len: 16384
+      kv_cache_dtype: "auto"
+      gpu_memory_utilization: 0.90
+      quantization: null
+      tensor_parallel_size: 1
+
+  judge_qwen3:
+    model_name: "Qwen/Qwen3-8B"
+    family: "alibaba_qwen"
+    role: "judge"
+    size_bucket: "8B"
+    base_url: "http://localhost:8000/v1"
+    api_key_env: "VLLM_API_KEY"
+    system_prompt_text: ""
+    enable_thinking: true
+    thinking_delimiters: ["<think>", "</think>"]
+    temperature: 0.6
+    top_p: 0.95
+    max_tokens: 4096
+    seed: 33
+    max_retries: 2
+    use_json_mode: true
+    allow_json_fallback: true
+    timeout_s: 180.0
+    max_concurrency: 8
+    vllm_profile:
+      max_model_len: 16384
+      kv_cache_dtype: "auto"
+      gpu_memory_utilization: 0.90
+      quantization: null
+      tensor_parallel_size: 1
+
+  auditor_gemma4:
+    model_name: "google/gemma-4-31b-it"
+    family: "google_gemma"
+    role: "auditor"
+    size_bucket: "31B"
+    base_url: "http://localhost:8000/v1"
+    api_key_env: "VLLM_API_KEY"
+    system_prompt_text: "<|think|>"
+    enable_thinking: true
+    thinking_delimiters: ["<|think|>", "<|/think|>"]
+    temperature: 0.6
+    top_p: 0.95
+    max_tokens: 6144
+    seed: 33
+    max_retries: 2
+    use_json_mode: true
+    allow_json_fallback: true
+    timeout_s: 240.0
+    max_concurrency: 4
+    vllm_profile:
+      max_model_len: 8192
+      kv_cache_dtype: "fp8"
+      gpu_memory_utilization: 0.92
+      quantization: "bitsandbytes"
+      tensor_parallel_size: 1

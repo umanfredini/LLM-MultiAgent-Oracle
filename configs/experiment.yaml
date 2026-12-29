@@ -1,0 +1,25 @@
+config_id: "pilot_extended_v2_1"
+description: "Run estesa pilota v2.1 (4 stadi, 3 giudici 8B + Gemma-4-31B-it) per ricostruzione offline config 1-5."
+models_config_path: "configs/models.yaml"
+manifest_path: "data/manifests/pilot_manifest.jsonl"
+output_path: "runs/pilot/pilot_extended_v2_1.jsonl"
+
+run_mode: "extended_pipeline"
+judge_keys:
+  - "judge_ministral"
+  - "judge_nemotron"
+  - "judge_qwen3"
+auditor_key: "auditor_gemma4"
+
+max_debate_rounds: 3
+min_quorum: 2
+permutation_seed: 33
+
+continue_on_unanimous_fail: true
+continue_on_unanimous_pass: false
+batch_per_model: true
+
+prompts:
+  round0: "prompts/templates/round0.md"
+  debate: "prompts/templates/debate.md"
+  auditor: "prompts/templates/auditor.md"

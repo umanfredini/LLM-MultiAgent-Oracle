@@ -259,11 +259,15 @@ class ModelCallRecord(BaseModel):
     is_withdraw: bool = Field(default=False)
     validation_error: str | None = Field(default=None)
 
-    # 11 mandatory logging fields (v2.1 Spec Sec. 4)
+    # 11 mandatory logging fields (v2.1 Spec Sec. 4) + raw completion split tracking
     prompt_tokens: int = Field(default=0, ge=0)
-    thinking_tokens: int = Field(default=0, ge=0)
-    output_tokens: int = Field(default=0, ge=0)
+    completion_tokens: int = Field(default=0, ge=0)
+    thinking_tokens: int | None = Field(default=None, ge=0)
+    output_tokens: int | None = Field(default=None, ge=0)
     total_tokens: int = Field(default=0, ge=0)
+    token_split_source: Literal["vllm_usage", "tokenizer", "unavailable"] = Field(
+        default="unavailable"
+    )
     latency_s: float = Field(default=0.0, ge=0.0)
     finish_reason: str | None = Field(default=None)
     raw_thinking: str | None = Field(default=None)

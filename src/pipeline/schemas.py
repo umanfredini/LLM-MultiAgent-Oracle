@@ -240,7 +240,27 @@ class EvidenceState(BaseModel):
 # ---------------------------------------------------------------------------
 # 4. Mandatory Call Telemetry & Full Task Record for Offline Reconstruction
 # ---------------------------------------------------------------------------
+class FailedAttemptRecord(BaseModel):
+    """Telemetry of an intermediate failed attempt prior to retry (preserves exact RQ2 costs and truncations)."""
 
+    model_config = ConfigDict(extra="forbid")
+
+    attempt_idx: int = Field(..., ge=0)
+    seed: int
+    validation_error: str
+    finish_reason: str | None = Field(default=None)
+    prompt_tokens: int = Field(default=0, ge=0)
+    completion_tokens: int = Field(default=0, ge=0)
+    thinking_tokens: int | None = Field(default=None, ge=0)
+    output_tokens: int | None = Field(default=None, ge=0)
+    total_tokens: int = Field(default=0, ge=0)
+    token_split_source: Literal["vllm_usage", "tokenizer", "unavailable"] = Field(
+        default="unavailable"
+    )
+    latency_s: float = Field(default=0.0, ge=0.0)
+    used_json_mode: bool = Field(default=True)
+    raw_thinking: str | None = Field(default=None)
+    raw_content: str = Field(default="")
 
 class ModelCallRecord(BaseModel):
     """Full telemetry for a single model call (all 11 mandatory fields from v2.1 Sec. 4)."""
@@ -278,6 +298,7 @@ class ModelCallRecord(BaseModel):
 
     used_json_mode: bool = Field(default=True)
     prompt_hash: str = Field(default="")
+    failed_attempts: list[FailedAttemptRecord] = Field(default_factory=list)
 
 
 class Stage2Snapshot(BaseModel):

@@ -175,7 +175,7 @@ class DryRunTrace(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     evidence_id: str
-    tested_input: str
+    suspicious_input: str
     symbolic_trace: str
     outcome: Literal["confirmed", "refuted"]
 
